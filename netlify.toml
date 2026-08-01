@@ -1,0 +1,69 @@
+functionsDirectory = "/Users/donnapachpeantham/CascadeProjects/earthquake-analysis/netlify/functions"
+functionsDirectoryOrigin = "default"
+redirectsOrigin = "config"
+headers = []
+
+[build]
+publish = "/Users/donnapachpeantham/CascadeProjects/earthquake-analysis/build-output"
+publishOrigin = "config"
+command = "npm run build"
+commandOrigin = "config"
+functions = "/Users/donnapachpeantham/CascadeProjects/earthquake-analysis/netlify/functions"
+
+  [build.environment]
+  NODE_VERSION = "18"
+  NEXT_TELEMETRY_DISABLED = "1"
+
+  [build.processing]
+
+    [build.processing.css]
+
+    [build.processing.html]
+
+    [build.processing.images]
+
+    [build.processing.js]
+
+  [build.services]
+
+[functions]
+
+  [functions."*"]
+
+[[plugins]]
+origin = "ui"
+package = "@netlify/plugin-lighthouse"
+
+  [plugins.inputs]
+
+[[plugins]]
+origin = "config"
+package = "@netlify/plugin-nextjs"
+
+  [plugins.inputs]
+  buildCommand = "npm run build"
+  outputDirectory = "build-output"
+
+[[redirects]]
+from = "/api/*"
+to = "/.netlify/functions/api/:splat"
+status = 200
+force = false
+
+  [redirects.query]
+
+  [redirects.conditions]
+
+  [redirects.headers]
+
+[[redirects]]
+from = "/*"
+to = "/index.html"
+status = 200
+force = false
+
+  [redirects.query]
+
+  [redirects.conditions]
+
+  [redirects.headers]
